@@ -533,7 +533,7 @@ Item {
                         subLabel: i18n("Read"),
                         icon: cfg.resolveIcon("network-download-symbolic"),
                         displayValue: dd.read,
-                        status: "ready"
+                        status: dd.read === "..." ? "loading" : "ready"
                     }));
                     list.push(_createMetric("disk.write", {
                         deviceId: dd.id, deviceName: dName,
@@ -541,7 +541,7 @@ Item {
                         subLabel: i18n("Write"),
                         icon: cfg.resolveIcon("network-upload-symbolic"),
                         displayValue: dd.write,
-                        status: "ready"
+                        status: dd.write === "..." ? "loading" : "ready"
                     }));
                     if (dd.temp) {
                         list.push(_createMetric("disk.temp", {
@@ -601,7 +601,7 @@ Item {
                 groupLabel: i18n("Uptime"),
                 subLabel: i18n("Uptime"),
                 displayValue: s.uptime.uptimeValue,
-                status: "ready"
+                status: s.uptime.uptimeValue === "..." ? "loading" : "ready"
             }));
         }
 
