@@ -37,16 +37,46 @@ Item {
         metrics = _computeMetrics();
     }
 
+    // Startup fast refresh: sensor values arrive asynchronously from
+    // ksystemstats some time after the sensors are created. Rather than
+    // waiting a full update interval to show them, rebuild at a short
+    // interval until every pinned metric has a value, or until the
+    // deadline passes (pinned hardware may not exist, e.g. a battery
+    // metric on a desktop, so this must not wait forever).
+    readonly property int _startupInterval: 250
+    readonly property int _startupMaxMs: 5000
+    property bool _startupDone: false
+    property double _startupBegin: 0
+
+    function _pinnedAllReady() {
+        var pl = config ? config.pinnedList : [];
+        if (!pl || pl.length === 0) return true;
+        var ready = {};
+        for (var i = 0; i < metrics.length; i++) {
+            if (metrics[i].status === "ready") ready[metrics[i].id] = true;
+        }
+        for (var j = 0; j < pl.length; j++) {
+            if (!ready[pl[j]]) return false;
+        }
+        return true;
+    }
+
     // Single flush timer: fires once per update interval and rebuilds metrics.
     // This prevents N partial rebuilds when N sensors update in quick succession.
     Timer {
         id: flushTimer
-        interval: root.config ? root.config.updateInterval : 2000
+        readonly property int _normalInterval: root.config ? root.config.updateInterval : 2000
+        interval: root._startupDone ? _normalInterval : Math.min(root._startupInterval, _normalInterval)
         repeat: true
         running: root.sensorsReady
         triggeredOnStart: true
         onTriggered: {
+            if (root._startupBegin === 0) root._startupBegin = Date.now();
             root._rebuildMetrics();
+            if (!root._startupDone &&
+                    (root._pinnedAllReady() || Date.now() - root._startupBegin >= root._startupMaxMs)) {
+                root._startupDone = true;
+            }
         }
     }
 
@@ -503,7 +533,7 @@ Item {
                         subLabel: i18n("Read"),
                         icon: cfg.resolveIcon("network-download-symbolic"),
                         displayValue: dd.read,
-                        status: "ready"
+                        status: dd.read === "..." ? "loading" : "ready"
                     }));
                     list.push(_createMetric("disk.write", {
                         deviceId: dd.id, deviceName: dName,
@@ -511,7 +541,7 @@ Item {
                         subLabel: i18n("Write"),
                         icon: cfg.resolveIcon("network-upload-symbolic"),
                         displayValue: dd.write,
-                        status: "ready"
+                        status: dd.write === "..." ? "loading" : "ready"
                     }));
                     if (dd.temp) {
                         list.push(_createMetric("disk.temp", {
@@ -571,7 +601,7 @@ Item {
                 groupLabel: i18n("Uptime"),
                 subLabel: i18n("Uptime"),
                 displayValue: s.uptime.uptimeValue,
-                status: "ready"
+                status: s.uptime.uptimeValue === "..." ? "loading" : "ready"
             }));
         }
 
