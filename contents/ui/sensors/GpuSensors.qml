@@ -227,6 +227,8 @@ Item {
             newList.push({ id: g, name: name,
                            usage: uStr, vram: vStr, temp: tStr, freq: fStr, power: pStr,
                            usageNumber: !isNaN(uVal) ? uVal : NaN,
+                           vramNumber:  (!isNaN(vuVal) && !isNaN(vtVal) && vtVal > 0 && vuVal >= 0)
+                                            ? (vuVal / vtVal) * 100 : NaN,
                            tempNumber:  (!isNaN(tVal) && tVal > 0) ? tVal : NaN,
                            freqNumber:  (!isNaN(fVal) && fVal > 0) ? fVal : NaN,
                            powerNumber: (!isNaN(pVal) && pVal > 0) ? pVal : NaN });

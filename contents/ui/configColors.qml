@@ -30,6 +30,8 @@ KCM.SimpleKCM {
     property alias cfg_ramTempCriticalThreshold: ramTempCritSlider.value
     property alias cfg_gpuWarningThreshold: gpuWarnSlider.value
     property alias cfg_gpuCriticalThreshold: gpuCritSlider.value
+    property alias cfg_gpuVramWarningThreshold: gpuVramWarnSlider.value
+    property alias cfg_gpuVramCriticalThreshold: gpuVramCritSlider.value
     property alias cfg_gpuTempWarningThreshold: gpuTempWarnSlider.value
     property alias cfg_gpuTempCriticalThreshold: gpuTempCritSlider.value
     property alias cfg_batteryWarningThreshold: batWarnSlider.value
@@ -556,6 +558,20 @@ KCM.SimpleKCM {
             }
             Rectangle { Layout.preferredWidth: 10; Layout.preferredHeight: 10; radius: 5; color: gpuTempWarnSlider.value >= gpuTempCritSlider.value ? cfg_criticalColor : "transparent" }
 
+            // --- GPU VRAM ---
+            Label { text: i18n("GPU VRAM") }
+            RowLayout {
+                Layout.fillWidth: true
+                Slider { id: gpuVramWarnSlider; from: 10; to: 100; stepSize: 5; value: 70; Layout.fillWidth: true }
+                Label { text: Math.round(gpuVramWarnSlider.value) + "%"; Layout.preferredWidth: 40 }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                Slider { id: gpuVramCritSlider; from: 10; to: 100; stepSize: 5; value: 90; Layout.fillWidth: true }
+                Label { text: Math.round(gpuVramCritSlider.value) + "%"; Layout.preferredWidth: 40 }
+            }
+            Rectangle { Layout.preferredWidth: 10; Layout.preferredHeight: 10; radius: 5; color: gpuVramWarnSlider.value >= gpuVramCritSlider.value ? cfg_criticalColor : "transparent" }
+
             // --- Battery (inverted) ---
             Label { text: i18n("Battery ↓") }
             RowLayout {
@@ -638,6 +654,7 @@ KCM.SimpleKCM {
                 swapWarnSlider.value = 70; swapCritSlider.value = 90
                 ramTempWarnSlider.value = 60; ramTempCritSlider.value = 85
                 gpuWarnSlider.value = 70;  gpuCritSlider.value = 90
+                gpuVramWarnSlider.value = 70; gpuVramCritSlider.value = 90
                 gpuTempWarnSlider.value = 60; gpuTempCritSlider.value = 85
                 batWarnSlider.value = 30;  batCritSlider.value = 15
                 diskWarnSlider.value = 80; diskCritSlider.value = 90
