@@ -354,7 +354,8 @@ var DEFINITIONS = {
         subKey: "vram",
         sensorPattern: "gpu/{id}/usedVram",
         label: I18N_NOOP("VRAM"),
-        thresholdType: "none"
+        thresholdType: "normal",
+        thresholdKey: "gpuVram"
     },
     "gpu.temp": {
         id: "gpu.temp",

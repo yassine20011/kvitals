@@ -222,7 +222,7 @@ Click **Reset to defaults** to restore the default icon assignments. If an icon 
 | **Warning color** | Color when a warning threshold is met | `#e5a50a` |
 | **Critical color** | Color when a critical threshold is met | `#da4453` |
 
-Threshold sliders are available for CPU usage, CPU temperature, System temperature, Coolant temperature, RAM usage, RAM temperature, GPU usage, GPU temperature, and battery level.
+Threshold sliders are available for CPU usage, CPU temperature, System temperature, Coolant temperature, RAM usage, RAM temperature, GPU usage, GPU temperature, GPU VRAM usage, and battery level.
 
 ## Profiles Tab
 

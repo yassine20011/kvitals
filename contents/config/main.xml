@@ -292,6 +292,12 @@
         <entry name="gpuCriticalThreshold" type="Int">
             <default>90</default>
         </entry>
+        <entry name="gpuVramWarningThreshold" type="Int">
+            <default>70</default>
+        </entry>
+        <entry name="gpuVramCriticalThreshold" type="Int">
+            <default>90</default>
+        </entry>
         <entry name="gpuTempWarningThreshold" type="Int">
             <default>60</default>
         </entry>

@@ -293,6 +293,8 @@ QtObject {
     readonly property int gpuCriticalThreshold:     (target && target[propertyPrefix + "gpuCriticalThreshold"])     || 90
     readonly property int gpuTempWarningThreshold:  (target && target[propertyPrefix + "gpuTempWarningThreshold"])  || 60
     readonly property int gpuTempCriticalThreshold: (target && target[propertyPrefix + "gpuTempCriticalThreshold"]) || 85
+    readonly property int gpuVramWarningThreshold:  (target && target[propertyPrefix + "gpuVramWarningThreshold"])  || 70
+    readonly property int gpuVramCriticalThreshold: (target && target[propertyPrefix + "gpuVramCriticalThreshold"]) || 90
     readonly property int batteryWarningThreshold:  (target && target[propertyPrefix + "batteryWarningThreshold"])  || 30
     readonly property int batteryCriticalThreshold: (target && target[propertyPrefix + "batteryCriticalThreshold"]) || 15
     readonly property int diskWarningThreshold:     (target && target[propertyPrefix + "diskWarningThreshold"])     || 80

@@ -398,6 +398,7 @@ Item {
                             deviceId: gd.id, deviceName: gpuName,
                             label: gpuName, groupLabel: gpuName,
                             subLabel: i18n("VRAM"),
+                            value: gd.vramNumber,
                             displayValue: gd.vram,
                             status: "ready"
                         }));

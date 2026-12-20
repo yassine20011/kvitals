@@ -118,6 +118,8 @@ QtObject {
         ramTempCriticalThreshold: 85,
         gpuWarningThreshold:      70,
         gpuCriticalThreshold:     90,
+        gpuVramWarningThreshold:  70,
+        gpuVramCriticalThreshold: 90,
         gpuTempWarningThreshold:  60,
         gpuTempCriticalThreshold: 85,
         batteryWarningThreshold:  30,
@@ -228,6 +230,8 @@ QtObject {
         property int    ramTempCriticalThreshold: 85
         property int    gpuWarningThreshold:      70
         property int    gpuCriticalThreshold:     90
+        property int    gpuVramWarningThreshold:  70
+        property int    gpuVramCriticalThreshold: 90
         property int    gpuTempWarningThreshold:  60
         property int    gpuTempCriticalThreshold: 85
         property int    batteryWarningThreshold:  30
