@@ -152,6 +152,10 @@ msgstr "Użycie GPU"
 msgid "GPU Temp"
 msgstr "Temp. GPU"
 
+#: contents/ui/configColors.qml:562
+msgid "GPU VRAM"
+msgstr "Pamięć GPU (VRAM)"
+
 #: contents/ui/configColors.qml:560
 msgid "Battery ↓"
 msgstr "Bateria ↓"
